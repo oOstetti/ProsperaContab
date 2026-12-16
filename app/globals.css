@@ -1,26 +1,59 @@
 @import "tailwindcss";
 
+/* Paleta de cores */
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0b1124;
+
+  --primary: #182036;
+  --primary-dark: #0b1124;
+
+  --gold: #c9a227;
+  --gold-light: #e2c675;
+  --gold-dark: #996600;
+
+  --secondary: #f8f7f4;
+  --muted: #525866;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* Configurações gerais */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-manrope), sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tipografia */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-playfair), serif;
+}
+
+/* Seleção de texto */
+
+::selection {
+  background-color: var(--gold-light);
+  color: var(--primary-dark);
+}
+
+/* Acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

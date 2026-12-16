@@ -1,0 +1,83 @@
+import { ArrowRight } from "lucide-react";
+
+export default function Hero() {
+  return (
+    <section
+      id="inicio"
+      className="flex min-h-[calc(100svh-5rem)] items-center overflow-hidden bg-white"
+    >
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-6 py-20 lg:grid-cols-2 lg:px-10 lg:py-28">
+
+        {/* Conteúdo esquerdo */}
+
+        <div className="flex flex-col items-start">
+
+          {/* Identificação da empresa */}
+
+          <div className="mb-8 flex items-center gap-4">
+            <span className="h-px w-12 bg-[var(--gold)]" />
+
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--gold-dark)] sm:text-sm">
+              Prospera Contabilidade
+            </span>
+          </div>
+
+          {/* Título principal */}
+
+          <h1 className="text-4xl font-bold leading-[1.15] tracking-tight text-[var(--primary-dark)] sm:text-5xl xl:text-6xl">
+            Sua empresa cresce.
+            <br />
+            A Prospera cuida
+            <br />
+
+            <span className="text-[var(--gold-dark)]">
+              da contabilidade.
+            </span>
+          </h1>
+
+          {/* Descrição */}
+
+          <p className="mt-8 max-w-lg text-base leading-relaxed text-[var(--muted)] sm:text-lg">
+            Da abertura da empresa à gestão tributária,
+            conte com orientação contábil em cada etapa.
+          </p>
+
+          {/* Botões */}
+
+          <div className="mt-10 flex w-full flex-col gap-4 sm:flex-row">
+
+            <a
+              href="#contato"
+              className="group flex items-center justify-center gap-3 rounded-lg bg-[var(--primary-dark)] px-6 py-4 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[var(--primary)]"
+            >
+              Falar com um especialista
+
+              <ArrowRight
+                size={20}
+                className="text-[var(--gold)] transition-transform duration-300 motion-safe:group-hover:translate-x-1"
+              />
+            </a>
+
+            <a
+              href="#servicos"
+              className="flex items-center justify-center rounded-lg border border-[var(--primary-dark)] px-6 py-4 text-sm font-semibold text-[var(--primary-dark)] transition-colors duration-300 hover:bg-[var(--primary-dark)] hover:text-white"
+            >
+              Nossos serviços
+            </a>
+
+          </div>
+
+        </div>
+
+        {/* Conteúdo direito — futuro gráfico animado */}
+
+        <div className="relative hidden w-full items-center justify-center lg:flex">
+
+          {/* Aqui entraremos com o componente Grafico */}
+
+        </div>
+
+      </div>
+    </section>
+  );
+}
