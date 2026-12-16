@@ -1,16 +1,19 @@
 import { ArrowRight } from "lucide-react";
+import Grafico from "./Grafico";
 
 export default function Hero() {
   return (
     <section
       id="inicio"
-      className="flex min-h-[calc(100svh-5rem)] items-center overflow-hidden bg-white"
+      className="hero-background flex min-h-[calc(100svh-5rem)] items-center overflow-hidden"
     >
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-6 py-20 lg:grid-cols-2 lg:px-10 lg:py-28">
+      {/* Container principal */}
+
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-6 py-20 lg:grid-cols-2 lg:gap-6 lg:px-10 lg:py-28">
 
         {/* Conteúdo esquerdo */}
 
-        <div className="flex flex-col items-start">
+        <div className="relative z-10 flex flex-col items-start">
 
           {/* Identificação da empresa */}
 
@@ -42,9 +45,11 @@ export default function Hero() {
             conte com orientação contábil em cada etapa.
           </p>
 
-          {/* Botões */}
+          {/* Botões de ação */}
 
           <div className="mt-10 flex w-full flex-col gap-4 sm:flex-row">
+
+            {/* Botão principal */}
 
             <a
               href="#contato"
@@ -58,6 +63,8 @@ export default function Hero() {
               />
             </a>
 
+            {/* Botão secundário */}
+
             <a
               href="#servicos"
               className="flex items-center justify-center rounded-lg border border-[var(--primary-dark)] px-6 py-4 text-sm font-semibold text-[var(--primary-dark)] transition-colors duration-300 hover:bg-[var(--primary-dark)] hover:text-white"
@@ -66,15 +73,12 @@ export default function Hero() {
             </a>
 
           </div>
-
         </div>
 
-        {/* Conteúdo direito — futuro gráfico animado */}
+        {/* Conteúdo direito — gráfico animado */}
 
-        <div className="relative hidden w-full items-center justify-center lg:flex">
-
-          {/* Aqui entraremos com o componente Grafico */}
-
+        <div className="relative flex w-full items-center justify-center lg:scale-105">
+          <Grafico />
         </div>
 
       </div>

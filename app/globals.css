@@ -1,59 +1,266 @@
 @import "tailwindcss";
 
-/* Paleta de cores */
-
+/* Paleta e duração padrão da animação */
 :root {
   --background: #ffffff;
   --foreground: #0b1124;
-
   --primary: #182036;
   --primary-dark: #0b1124;
-
   --gold: #c9a227;
   --gold-light: #e2c675;
   --gold-dark: #996600;
-
   --secondary: #f8f7f4;
   --muted: #525866;
+  --duracao-grafico: 5s;
 }
 
-/* Configurações gerais */
-
+/* Os 5rem correspondem à altura da Navbar (h-20). */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-manrope), sans-serif;
-
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Tipografia */
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-playfair), serif;
 }
-
-/* Seleção de texto */
 
 ::selection {
   background-color: var(--gold-light);
   color: var(--primary-dark);
 }
 
-/* Acessibilidade */
+/* HERO — fundo, grade e luz */
+.hero-background {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(110deg, #ffffff 0%, #fdfbf6 45%, #faf3df 100%);
+}
 
+/* As duas camadas decorativas ficam atrás do conteúdo e não capturam cliques. */
+.hero-background::before,
+.hero-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* As linhas horizontais e verticais formam quadrados de 38px. */
+.hero-background::before {
+  background-image:
+    linear-gradient(rgba(182, 139, 30, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(182, 139, 30, 0.09) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: linear-gradient(to right, transparent 25%, black 75%);
+}
+
+.hero-background::after {
+  background: radial-gradient(
+    ellipse at 80% 50%,
+    rgba(239, 196, 68, 0.15),
+    transparent 55%
+  );
+}
+
+/* GRÁFICO — os tempos inline do Grafico.tsx têm prioridade sobre os padrões. */
+.grafico-revelar {
+  transform-origin: left center;
+  animation: revelarGrafico var(--duracao-grafico) linear both;
+}
+
+@keyframes revelarGrafico {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Cada círculo cresce a partir do próprio centro. */
+.grafico-ponto,
+.grafico-brilho {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.grafico-ponto {
+  animation: aparecerPonto 0.4s ease-out both;
+}
+
+@keyframes aparecerPonto {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  70% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* O brilho começa quando a linha chega ao último ponto. */
+.grafico-brilho {
+  animation: pulsarBrilho 2.5s ease-in-out var(--duracao-grafico) infinite both;
+}
+
+@keyframes pulsarBrilho {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  50% {
+    opacity: 0.85;
+    transform: scale(1.15);
+  }
+}
+
+/* NOMES DAS ETAPAS */
+.grafico-palavra {
+  animation: subirPalavra 0.6s ease-out both;
+  pointer-events: none;
+}
+
+@keyframes subirPalavra {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* O botão só fica disponível quando o gráfico chega ao ponto. */
+.grafico-interacao {
+  animation: liberarInteracao 0.01s both;
+}
+
+@keyframes liberarInteracao {
+  from { visibility: hidden; }
+  to { visibility: visible; }
+}
+
+/* Realce ao passar o mouse ou navegar pelo teclado. */
+.grafico-anel {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.grafico-interacao:hover .grafico-anel,
+.grafico-interacao:focus-visible .grafico-anel {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+.grafico-interacao:focus-visible {
+  outline: 2px solid var(--gold-dark);
+  outline-offset: 3px;
+}
+
+.grafico-descricao {
+  animation: mostrarDescricao 0.35s ease-out both;
+}
+
+@keyframes mostrarDescricao {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TELAS MENORES — cada etapa aparece e dá lugar à próxima. */
+.grafico-mobile-etapa {
+  animation-name: etapaMobile;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+}
+
+@keyframes etapaMobile {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  20%, 80% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+/* A última palavra permanece visível. */
+.grafico-mobile-final {
+  animation-name: subirPalavra;
+  animation-fill-mode: both;
+  animation-timing-function: ease-out;
+}
+
+/* Quando o gráfico fica abaixo do texto, a grade e a luz acompanham. */
+@media (max-width: 1023px) {
+  .hero-background::before {
+    mask-image: linear-gradient(to bottom, transparent 35%, black 90%);
+  }
+
+  .hero-background::after {
+    background: radial-gradient(
+      ellipse at 50% 78%,
+      rgba(239, 196, 68, 0.15),
+      transparent 50%
+    );
+  }
+}
+
+/* ACESSIBILIDADE — mostra o gráfico completo sem esperar a animação. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .grafico-revelar,
+  .grafico-ponto,
+  .grafico-brilho,
+  .grafico-palavra,
+  .grafico-interacao,
+  .grafico-descricao,
+  .grafico-mobile-final {
+    animation: none;
+  }
+
+  .grafico-mobile-etapa {
+    display: none;
+  }
+
+  .grafico-anel {
+    transition: none;
   }
 }
