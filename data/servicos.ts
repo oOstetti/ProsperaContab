@@ -9,6 +9,7 @@ import {
   Tractor,
   UserRoundCheck,
   Wallet,
+  FileBadge,
   type LucideIcon,
 } from "lucide-react";
 
@@ -122,5 +123,13 @@ export const servicos: Servico[] = [
     descricao:
       "Apuração mensal de rendimentos recebidos de pessoas físicas ou de fontes no exterior.",
     icone: Wallet,
+  },
+   {
+    id: 11,
+    titulo: "CNPJ Técnico",
+    categoria: "PF",
+    descricao:
+      "Orientamos profissionais autônomos na obtenção do CNPJ Técnico, emissão de notas fiscais e cumprimento das obrigações tributárias.",
+    icone: FileBadge,
   },
 ];
