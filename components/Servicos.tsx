@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { Plus, ArrowUpRight } from "lucide-react";
+
 import { servicos, type Servico } from "../data/servicos";
+import Ilustracao from "./Ilustracao";
 
 /* ==========================================
    CONFIGURAÇÕES
@@ -11,8 +13,18 @@ import { servicos, type Servico } from "../data/servicos";
 const whatsapp = "5544991374760";
 
 const categorias = [
-  { id: "PJ", nome: "Pessoa Jurídica" },
-  { id: "PF", nome: "Pessoa Física" },
+  {
+    id: "PJ",
+    nome: "Pessoa Jurídica",
+    descricao:
+      "Da abertura da empresa à folha de pagamento, conte com orientação para cada etapa do seu negócio.",
+  },
+  {
+    id: "PF",
+    nome: "Pessoa Física",
+    descricao:
+      "Do Imposto de Renda à regularização do CPF, tenha clareza e tranquilidade para cuidar das suas obrigações fiscais.",
+  },
 ] as const;
 
 /* ==========================================
@@ -21,30 +33,39 @@ const categorias = [
 
 export default function Servicos() {
 
-  // Categoria selecionada
-
   const [categoria, setCategoria] =
     useState<Servico["categoria"]>("PJ");
 
-  // Serviço atualmente aberto
-
   const [servicoAberto, setServicoAberto] =
-    useState<number | null>(null);
+    useState<number | null>(1);
 
-  // Filtragem dos serviços pela categoria
+  /* Filtragem dos serviços */
 
   const servicosFiltrados = servicos.filter(
     (servico) => servico.categoria === categoria
   );
 
-  // Alternar categoria e fechar serviços
+  /* Informações da categoria selecionada */
+
+  const categoriaAtual = categorias.find(
+    (item) => item.id === categoria
+  );
+
+  /* Troca de categoria */
 
   function trocarCategoria(novaCategoria: Servico["categoria"]) {
+    if (novaCategoria === categoria) return;
+
     setCategoria(novaCategoria);
-    setServicoAberto(null);
+
+    const primeiroServico = servicos.find(
+      (servico) => servico.categoria === novaCategoria
+    );
+
+    setServicoAberto(primeiroServico?.id ?? null);
   }
 
-  // Abrir ou fechar um serviço
+  /* Abrir e fechar serviço */
 
   function alternarServico(id: number) {
     setServicoAberto((anterior) =>
@@ -55,80 +76,102 @@ export default function Servicos() {
   return (
     <section
       id="servicos"
-      className="bg-white py-24 lg:py-32"
+      className="bg-white py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-12 px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20 lg:px-10">
 
-        {/* Cabeçalho da seção */}
+        {/* ====================================
+            COLUNA ESQUERDA
+        ==================================== */}
 
-        <div className="flex flex-col items-center text-center">
+        <div className="flex min-w-0 flex-col items-start">
 
-          <div className="mb-5 flex items-center gap-4">
+          {/* Identificação */}
 
-            <span className="h-px w-10 bg-[var(--gold)]" />
+          <div className="mb-7 flex items-center gap-4">
 
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--gold-dark)]">
+            <span className="h-px w-12 bg-[var(--gold)]" />
+
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--gold-dark)] sm:text-sm">
               Soluções contábeis
             </span>
 
-            <span className="h-px w-10 bg-[var(--gold)]" />
-
           </div>
 
-          <h2 className="text-4xl font-bold tracking-tight text-[var(--primary-dark)] md:text-5xl">
+          {/* Título */}
+
+          <h2 className="text-4xl font-bold tracking-tight text-[var(--primary-dark)] sm:text-5xl">
             Nossos serviços
           </h2>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--muted)] md:text-lg">
-            Conheça as soluções contábeis para sua empresa
-            e para sua vida financeira.
+          {/* Filtros */}
+
+          <div
+            role="group"
+            aria-label="Categoria de serviços"
+            className="relative mt-10 grid w-full max-w-sm grid-cols-2"
+          >
+
+            {categorias.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => trocarCategoria(item.id)}
+                aria-pressed={categoria === item.id}
+                className={`cursor-pointer pb-3 text-center text-sm transition-colors duration-300 sm:text-base ${
+                  categoria === item.id
+                    ? "font-bold text-[var(--primary-dark)]"
+                    : "font-medium text-[var(--muted)] hover:text-[var(--gold-dark)]"
+                }`}
+              >
+                {item.nome}
+              </button>
+            ))}
+
+            {/* Indicador deslizante */}
+
+            <span
+              aria-hidden="true"
+              className={`absolute bottom-0 left-0 h-[3px] w-1/2 rounded-full bg-[var(--gold-dark)] transition-transform duration-500 ease-in-out motion-reduce:transition-none ${
+                categoria === "PJ"
+                  ? "translate-x-0"
+                  : "translate-x-full"
+              }`}
+            />
+
+          </div>
+
+          {/* Descrição dinâmica */}
+
+          <p
+            key={categoria}
+            className="servicos-entrada mt-8 max-w-md text-base leading-relaxed text-[var(--muted)] sm:text-lg"
+          >
+            {categoriaAtual?.descricao}
           </p>
 
+          {/* Ilustração dinâmica */}
+
+          <div className="hidden w-full lg:block">
+            <Ilustracao categoria={categoria} />
+          </div>
+
         </div>
 
-        {/* Filtros de categorias */}
+        {/* ====================================
+            COLUNA DIREITA
+        ==================================== */}
 
         <div
-          role="group"
-          aria-label="Categoria de serviços"
-          className="mt-12 flex justify-center gap-6 sm:gap-12"
+          key={categoria}
+          className="servicos-entrada min-w-0"
         >
-
-          {categorias.map((item) => (
-
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => trocarCategoria(item.id)}
-              aria-pressed={categoria === item.id}
-              className={`cursor-pointer border-b-2 pb-3 text-sm font-semibold transition-colors duration-300 sm:text-base ${
-                categoria === item.id
-                  ? "border-[var(--gold)] text-[var(--primary-dark)]"
-                  : "border-transparent text-[var(--muted)] hover:text-[var(--gold-dark)]"
-              }`}
-            >
-              {item.nome}
-            </button>
-
-          ))}
-
-        </div>
-
-        {/* Lista de serviços */}
-
-        <div className="mt-14 grid grid-cols-1 items-start gap-x-16 lg:grid-cols-2">
 
           {servicosFiltrados.map((servico) => {
 
-            // Recupera o ícone do serviço
-
             const Icone = servico.icone;
 
-            // Verifica se o serviço está aberto
-
             const aberto = servicoAberto === servico.id;
-
-            // Prepara a mensagem do WhatsApp
 
             const mensagem = encodeURIComponent(
               `Olá! Gostaria de saber mais sobre o serviço de ${servico.titulo}.`
@@ -137,10 +180,14 @@ export default function Servicos() {
             return (
               <article
                 key={servico.id}
-                className="border-b border-gray-200"
+                className={`border-b transition-colors duration-300 ${
+                  aberto
+                    ? "rounded-xl border-transparent bg-[#FAF6ED]"
+                    : "border-[#E8DFC8] bg-transparent"
+                }`}
               >
 
-                {/* Título e ícone */}
+                {/* Título do serviço */}
 
                 <h3>
                   <button
@@ -148,21 +195,21 @@ export default function Servicos() {
                     onClick={() => alternarServico(servico.id)}
                     aria-expanded={aberto}
                     aria-controls={`servico-${servico.id}`}
-                    className="group flex w-full cursor-pointer items-center gap-4 py-7 text-left"
+                    className="group flex w-full cursor-pointer items-center gap-4 px-4 py-6 text-left sm:px-7 sm:py-7"
                   >
 
                     <Icone
-                      size={24}
+                      size={26}
                       strokeWidth={1.6}
                       className="shrink-0 text-[var(--gold-dark)]"
                     />
 
-                    <span className="flex-1 font-[family-name:var(--font-manrope)] text-base font-semibold text-[var(--primary-dark)] transition-colors group-hover:text-[var(--gold-dark)] sm:text-lg">
+                    <span className="flex-1 font-[family-name:var(--font-manrope)] text-base font-bold text-[var(--primary-dark)] transition-colors duration-300 group-hover:text-[var(--gold-dark)] sm:text-lg">
                       {servico.titulo}
                     </span>
 
                     <Plus
-                      size={22}
+                      size={24}
                       className={`shrink-0 text-[var(--gold-dark)] transition-transform duration-300 motion-reduce:transition-none ${
                         aberto ? "rotate-45" : "rotate-0"
                       }`}
@@ -171,31 +218,50 @@ export default function Servicos() {
                   </button>
                 </h3>
 
-                {/* Conteúdo expansível */}
+                {/* Accordion animado */}
 
                 <div
                   id={`servico-${servico.id}`}
-                  hidden={!aberto}
-                  className="pb-7 pl-10 pr-6"
+                  aria-hidden={!aberto}
+                  className={`grid transition-[grid-template-rows,opacity] duration-[350ms] ease-in-out motion-reduce:transition-none ${
+                    aberto
+                      ? "grid-rows-[1fr] opacity-100"
+                      : "grid-rows-[0fr] opacity-0"
+                  }`}
                 >
 
-                  <p className="text-sm leading-relaxed text-[var(--muted)] sm:text-base">
-                    {servico.descricao}
-                  </p>
+                  <div className="min-h-0 overflow-hidden">
 
-                  {/* Botão de atendimento */}
+                    <div className="px-4 pb-7 sm:px-7">
 
-                  <a
-                    href={`https://wa.me/${whatsapp}?text=${mensagem}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[var(--gold-dark)] transition-colors hover:text-[var(--primary-dark)]"
-                  >
-                    Solicitar atendimento
+                      {/* Descrição */}
 
-                    <ArrowUpRight size={17} />
+                      <p className="text-sm leading-relaxed text-[var(--primary)] sm:text-base">
+                        {servico.descricao}
+                      </p>
 
-                  </a>
+                      {/* WhatsApp */}
+
+                      <a
+                        href={`https://wa.me/${whatsapp}?text=${mensagem}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        tabIndex={aberto ? 0 : -1}
+                        className="group mt-5 inline-flex items-center gap-2 text-sm font-bold text-[var(--gold-dark)] transition-colors duration-300 hover:text-[var(--primary-dark)] sm:text-base"
+                      >
+
+                        Solicitar atendimento
+
+                        <ArrowUpRight
+                          size={19}
+                          className="transition-transform duration-300 motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1"
+                        />
+
+                      </a>
+
+                    </div>
+
+                  </div>
 
                 </div>
 
