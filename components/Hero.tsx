@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { empresa } from "../data/empresa";
 import Grafico from "./Grafico";
 
 export default function Hero() {
@@ -21,7 +22,7 @@ export default function Hero() {
             <span className="h-px w-12 bg-[var(--gold)]" />
 
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--gold-dark)] sm:text-sm">
-              Prospera Contabilidade
+              {empresa.nome}
             </span>
           </div>
 

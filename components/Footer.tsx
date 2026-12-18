@@ -6,7 +6,7 @@ import {
   Clock3,
 } from "lucide-react";
 
-import { empresa, navegacao } from "../data/empresa";
+import { criarLinkWhatsApp, empresa, navegacao } from "../data/empresa";
 
 /* ==========================================
    CONFIGURAÇÕES DO DESENVOLVEDOR
@@ -112,7 +112,7 @@ export default async function Footer() {
               {/* WhatsApp */}
 
               <a
-                href={`https://wa.me/${empresa.whatsapp}`}
+                href={criarLinkWhatsApp()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 text-sm text-gray-300 transition-colors duration-300 hover:text-[var(--gold-light)]"

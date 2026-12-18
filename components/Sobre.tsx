@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { equipe, type Profissional } from "../data/equipe";
+import { criarLinkWhatsApp } from "../data/empresa";
 import ModalProfissional from "./ModalProfissional";
 
 export default function Sobre() {
@@ -110,7 +111,7 @@ export default function Sobre() {
           {/* Botão de atendimento */}
 
           <a
-            href="https://wa.me/5544991374760"
+            href={criarLinkWhatsApp()}
             target="_blank"
             rel="noopener noreferrer"
             className="group mt-10 flex items-center gap-3 rounded-lg bg-[var(--gold-light)] px-7 py-4 text-sm font-bold text-[var(--primary-dark)] transition-colors hover:bg-[var(--gold)]"
