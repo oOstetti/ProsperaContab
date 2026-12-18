@@ -313,3 +313,213 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+/* ==========================================
+   SOBRE A PROSPERA
+========================================== */
+
+.sobre-background {
+  position: relative;
+  isolation: isolate;
+
+  background: linear-gradient(
+    135deg,
+    #101932 0%,
+    #0b1124 50%,
+    #101932 100%
+  );
+}
+
+/* Círculos decorativos */
+
+.sobre-circulos {
+  position: absolute;
+  top: 50%;
+
+  width: 650px;
+  height: 650px;
+
+  border: 1px solid rgba(201, 162, 39, 0.22);
+  border-radius: 50%;
+
+  transform: translateY(-50%);
+
+  pointer-events: none;
+}
+
+.sobre-circulos::before,
+.sobre-circulos::after {
+  content: "";
+  position: absolute;
+
+  border: 1px solid rgba(201, 162, 39, 0.14);
+  border-radius: 50%;
+}
+
+.sobre-circulos::before {
+  inset: 35px;
+}
+
+.sobre-circulos::after {
+  inset: 70px;
+}
+
+.sobre-circulos-esquerda {
+  left: -380px;
+}
+
+.sobre-circulos-direita {
+  right: -380px;
+}
+
+/* Iluminação atrás dos profissionais */
+
+.sobre-iluminacao {
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    rgba(201, 162, 39, 0.25),
+    transparent 65%
+  );
+
+  pointer-events: none;
+}
+
+/* Integração das fotografias com o fundo */
+
+.sobre-foto {
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 62%,
+    transparent 98%
+  );
+}
+
+/* ==========================================
+   ANIMAÇÕES DE ENTRADA
+========================================== */
+
+.sobre-visivel .sobre-esquerda {
+  animation: entradaEsquerda 1s ease-out both;
+}
+
+.sobre-visivel .sobre-direita {
+  animation: entradaDireita 1s ease-out both;
+}
+
+.sobre-visivel .sobre-conteudo {
+  animation: entradaCentral 0.9s ease-out 0.25s both;
+}
+
+@keyframes entradaEsquerda {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes entradaDireita {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes entradaCentral {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   MODAL DOS PROFISSIONAIS
+========================================== */
+
+.modal-profissional[open] {
+  animation: abrirModal 0.35s ease-out;
+}
+
+.modal-profissional::backdrop {
+  background-color: rgba(5, 10, 25, 0.75);
+  backdrop-filter: blur(8px);
+}
+
+@keyframes abrirModal {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 1023px) {
+  .sobre-circulos {
+    width: 450px;
+    height: 450px;
+  }
+
+  .sobre-circulos-esquerda {
+    left: -300px;
+  }
+
+  .sobre-circulos-direita {
+    right: -300px;
+  }
+}
+
+/* ==========================================
+   ACESSIBILIDADE
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .sobre-visivel .sobre-esquerda,
+  .sobre-visivel .sobre-direita,
+  .sobre-visivel .sobre-conteudo,
+  .modal-profissional[open] {
+    animation: none;
+  }
+}
+
+/* ==========================================
+   AJUSTES INDIVIDUAIS DOS PROFISSIONAIS
+========================================== */
+
+/* Profissional 01 - Esquerda */
+
+.sobre-esquerda .sobre-foto {
+  transform: scale(1);
+  transform-origin: bottom center;
+}
+
+/* Profissional 02 - Direita */
+
+.sobre-direita .sobre-foto {
+  transform: scale(0.93) translateX(-15px);
+  transform-origin: bottom center;
+}
