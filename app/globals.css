@@ -592,3 +592,73 @@ h1, h2, h3, h4, h5, h6 {
     transition: none;
   }
 }
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.footer-link {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+
+  color: #d1d5db;
+
+  font-size: 0.875rem;
+  font-weight: 400;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+/* Linha decorativa */
+
+.footer-link::before {
+  content: "";
+
+  position: absolute;
+  left: -24px;
+
+  width: 16px;
+  height: 1px;
+
+  background-color: var(--gold);
+
+  transform: scaleX(0);
+  transform-origin: left;
+
+  transition: transform 0.3s ease;
+}
+
+/* Interação com mouse e teclado */
+
+.footer-link:hover,
+.footer-link:focus-visible {
+  color: var(--gold-light);
+  transform: translateX(24px);
+}
+
+.footer-link:hover::before,
+.footer-link:focus-visible::before {
+  transform: scaleX(1);
+}
+
+/* Acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-link,
+  .footer-link::before {
+    transition: none;
+  }
+
+  .footer-link:hover,
+  .footer-link:focus-visible {
+    transform: none;
+  }
+
+  .footer-link::before {
+    display: none;
+  }
+}
