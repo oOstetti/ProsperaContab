@@ -523,3 +523,72 @@ h1, h2, h3, h4, h5, h6 {
   transform: scale(0.93) translateX(-15px);
   transform-origin: bottom center;
 }
+
+/* ==========================================
+   FORMULÁRIO DE CONTATO
+========================================== */
+
+/* Identificação dos campos */
+
+.contato-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+/* Campos de preenchimento */
+
+.contato-input {
+  width: 100%;
+  min-width: 0;
+
+  padding: 12px 0;
+
+  background-color: transparent;
+
+  border: none;
+  border-bottom: 1px solid #b8bcc5;
+  border-radius: 0;
+
+  color: var(--primary-dark);
+
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 1rem;
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Campo selecionado */
+
+.contato-input:focus {
+  outline: none;
+
+  border-color: var(--gold-dark);
+
+  box-shadow: 0 1px 0 var(--gold-dark);
+}
+
+/* Texto de orientação */
+
+.contato-input::placeholder {
+  color: #767982;
+  font-size: 0.9rem;
+}
+
+/* Opções do seletor */
+
+.contato-input option,
+.contato-input optgroup {
+  background-color: white;
+  color: var(--primary-dark);
+}
+
+/* Acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+  .contato-input {
+    transition: none;
+  }
+}
