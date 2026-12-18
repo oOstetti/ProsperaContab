@@ -129,7 +129,7 @@ export const servicos: Servico[] = [
     titulo: "CNPJ Técnico",
     categoria: "PF",
     descricao:
-      "Orientamos profissionais autônomos na obtenção do CNPJ Técnico, emissão de notas fiscais e cumprimento das obrigações tributárias.",
+      "Abrimos o CNPJ técnico para autônomos e oferecemos assessoria para emissão de notas fiscais e regularização das atividades.",
     icone: FileBadge,
   },
 ];
