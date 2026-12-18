@@ -66,7 +66,7 @@ export default function ModalProfissional({
 
         {/* Fotografia */}
 
-        <div className="relative min-h-72 bg-[var(--primary-dark)]">
+        <div className="relative min-h-56 bg-[var(--primary-dark)] sm:min-h-72">
 
           <Image
             src={profissional.foto}
@@ -80,7 +80,7 @@ export default function ModalProfissional({
 
         {/* Informações */}
 
-        <div className="flex flex-col justify-center p-8 md:p-12">
+        <div className="flex flex-col justify-center p-6 sm:p-8 md:p-12">
 
           <h3
             id="nome-profissional"

@@ -1,33 +1,51 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+
+import {
+  ArrowRight,
+  ArrowUpRight,
+} from "lucide-react";
 
 import { equipe, type Profissional } from "../data/equipe";
 import { criarLinkWhatsApp } from "../data/empresa";
+
 import ModalProfissional from "./ModalProfissional";
 
+/* ==========================================
+   COMPONENTE PRINCIPAL
+========================================== */
+
 export default function Sobre() {
+
+  /* Profissional selecionado */
 
   const [selecionado, setSelecionado] =
     useState<Profissional | null>(null);
 
+  /* Controle da animação de entrada */
+
   const [visivel, setVisivel] = useState(false);
+
+  /* Referência da seção */
 
   const secaoRef = useRef<HTMLElement>(null);
 
-  /* Detectar quando a seção entrar na tela */
+  /* ==========================================
+     DETECÇÃO DE VISIBILIDADE
+  ========================================== */
 
   useEffect(() => {
-    const elemento = secaoRef.current;
+    const secao = secaoRef.current;
 
-    if (!elemento) return;
+    if (!secao) return;
 
     const observer = new IntersectionObserver(
       ([entrada]) => {
         if (entrada.isIntersecting) {
           setVisivel(true);
+
           observer.disconnect();
         }
       },
@@ -36,7 +54,7 @@ export default function Sobre() {
       }
     );
 
-    observer.observe(elemento);
+    observer.observe(secao);
 
     return () => observer.disconnect();
   }, []);
@@ -45,12 +63,14 @@ export default function Sobre() {
     <section
       id="sobre"
       ref={secaoRef}
-      className={`sobre-background relative overflow-hidden ${
+      className={`sobre-background overflow-hidden ${
         visivel ? "sobre-visivel" : ""
       }`}
     >
 
-      {/* Elementos decorativos */}
+      {/* ====================================
+          CÍRCULOS DECORATIVOS
+      ==================================== */}
 
       <div
         aria-hidden="true"
@@ -62,31 +82,35 @@ export default function Sobre() {
         className="sobre-circulos sobre-circulos-direita"
       />
 
-      {/* Container principal */}
+      {/* ====================================
+          CONTAINER PRINCIPAL
+      ==================================== */}
 
-      <div className="relative mx-auto grid max-w-[1600px] grid-cols-2 items-end lg:grid-cols-[1fr_1.4fr_1fr]">
+      <div className="relative mx-auto grid max-w-[1600px] grid-cols-2 items-end gap-x-3 px-2 lg:grid-cols-[1fr_1.4fr_1fr] lg:gap-0 lg:px-0">
 
-        {/* Conteúdo central */}
+        {/* ====================================
+            CONTEÚDO CENTRAL
+        ==================================== */}
 
-        <div className="sobre-conteudo relative z-10 col-span-2 flex flex-col items-center self-center px-6 py-20 text-center lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:px-4 lg:py-32">
+        <div className="sobre-conteudo relative z-10 col-span-2 flex flex-col items-center self-center px-4 pt-16 pb-12 text-center lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:py-32">
 
-          {/* Identificação */}
+          {/* Identificação da seção */}
 
-          <div className="mb-8 flex items-center gap-4">
+          <div className="mb-8 flex items-center gap-3 sm:gap-4">
 
-            <span className="h-px w-10 bg-[var(--gold)]" />
+            <span className="h-px w-6 bg-[var(--gold)] sm:w-10" />
 
             <span className="text-xs font-bold uppercase tracking-[0.25em] text-[var(--gold-light)]">
               Sobre a Prospera
             </span>
 
-            <span className="h-px w-10 bg-[var(--gold)]" />
+            <span className="h-px w-6 bg-[var(--gold)] sm:w-10" />
 
           </div>
 
-          {/* Título */}
+          {/* Título principal */}
 
-          <h2 className="text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl xl:text-6xl">
+          <h2 className="text-[clamp(1.875rem,9.3vw,2.25rem)] font-bold leading-[1.1] tracking-tight text-white sm:text-5xl xl:text-6xl">
 
             Contabilidade feita
 
@@ -98,7 +122,7 @@ export default function Sobre() {
 
           </h2>
 
-          {/* Descrição */}
+          {/* Descrição institucional */}
 
           <p className="mt-8 max-w-lg text-base leading-relaxed text-gray-200 xl:text-lg">
 
@@ -121,83 +145,132 @@ export default function Sobre() {
 
             <ArrowRight
               size={20}
-              className="transition-transform duration-300 motion-safe:group-hover:translate-x-1"
+              className="transition-transform motion-safe:group-hover:translate-x-1"
             />
 
           </a>
 
         </div>
 
-        {/* Profissionais */}
+        {/* ====================================
+            PROFISSIONAIS
+        ==================================== */}
 
-        {equipe.map((profissional, index) => (
+        {equipe.map((pessoa, index) => (
 
           <div
-            key={profissional.id}
-            className={`sobre-profissional relative h-80 w-full sm:h-[420px] lg:row-start-1 lg:h-[560px] xl:h-[620px] ${
+            key={pessoa.id}
+            className={`relative min-w-0 self-stretch pb-7 lg:row-start-1 lg:h-[560px] lg:self-end lg:pb-0 xl:h-[620px] ${
               index === 0
                 ? "sobre-esquerda lg:col-start-1"
                 : "sobre-direita lg:col-start-3"
             }`}
           >
 
-            {/* Iluminação */}
+            {/* ====================================
+                ÁREA DA FOTOGRAFIA
+            ==================================== */}
 
-            <div className="sobre-iluminacao" />
+            <div className="relative h-[min(68vw,340px)] lg:h-full">
 
-            {/* Fotografia */}
+              {/* Iluminação dourada */}
 
-            <Image
-              src={profissional.foto}
-              alt={profissional.nome}
-              fill
-              sizes="(max-width: 1023px) 50vw, 30vw"
-              className="sobre-foto object-contain object-bottom"
-            />
+              <div
+                aria-hidden="true"
+                className="sobre-iluminacao"
+              />
 
-            {/* Nome e cargo */}
+              {/* Ajuste individual das fotografias */}
+
+              <div
+                className={`absolute inset-0 origin-bottom ${
+                  pessoa.id === 2
+                    ? "max-sm:scale-[1.10] sm:max-lg:scale-[1.06]"
+                    : ""
+                }`}
+              >
+
+                <Image
+                  src={pessoa.foto}
+                  alt=""
+                  fill
+                  sizes="(max-width: 1023px) 58vw, 30vw"
+                  className="sobre-foto object-contain object-bottom"
+                />
+
+              </div>
+
+            </div>
+
+            {/* ====================================
+                INFORMAÇÕES DO PROFISSIONAL
+            ==================================== */}
 
             <button
               type="button"
-              onClick={() => setSelecionado(profissional)}
               aria-haspopup="dialog"
-              className="group absolute inset-x-0 bottom-6 z-10 flex cursor-pointer flex-col items-center px-2 text-center lg:bottom-10"
+              onClick={() => setSelecionado(pessoa)}
+              className="group relative z-10 flex w-full cursor-pointer flex-col items-center text-center focus-visible:outline-[var(--gold-light)] lg:absolute lg:bottom-10 lg:px-2"
             >
 
-              <span className="font-[family-name:var(--font-playfair)] text-lg font-bold text-white transition-colors group-hover:text-[var(--gold-light)] lg:text-2xl">
+              {/* Nome */}
 
-                {profissional.nome}
+              <span className="font-[family-name:var(--font-playfair)] text-base font-bold text-white transition-colors group-hover:text-[var(--gold-light)] max-[360px]:min-h-12 sm:text-lg lg:text-2xl">
 
-              </span>
-
-              <span className="mt-1 text-xs font-medium text-[var(--gold-light)] lg:text-sm">
-
-                {profissional.cargo}
+                {pessoa.nome}
 
               </span>
 
-              <span className="mt-3 flex items-center gap-1 text-xs text-gray-200 transition-colors group-hover:text-white">
+              {/* Cargo */}
 
-                Conheça minha trajetória
+              <span className="mt-1 text-xs font-medium text-[var(--gold-light)] max-[390px]:min-h-8 lg:text-sm">
 
-                <ArrowUpRight size={15} />
+                {pessoa.cargo}
+
+              </span>
+
+              {/* Link para biografia */}
+
+              <span className="mt-3 flex items-center gap-1 text-xs text-gray-200 group-hover:text-white">
+
+                {/* Desktop e tablet */}
+
+                <span className="max-sm:hidden">
+                  Conheça minha trajetória
+                </span>
+
+                {/* Mobile */}
+
+                <span className="sm:hidden">
+                  Ver trajetória
+                </span>
+
+                <ArrowUpRight
+                  size={15}
+                  aria-hidden="true"
+                />
 
               </span>
 
             </button>
 
           </div>
+
         ))}
 
       </div>
 
-      {/* Modal dinâmico */}
+      {/* ====================================
+          MODAL DO PROFISSIONAL
+      ==================================== */}
 
       {selecionado && (
+
         <ModalProfissional
           profissional={selecionado}
           fechar={() => setSelecionado(null)}
         />
+
       )}
 
     </section>

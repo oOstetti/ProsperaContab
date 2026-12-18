@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 
 import { criarLinkWhatsApp, empresa, navegacao } from "../data/empresa";
+import Image from "next/image";
 
 /* ==========================================
    CONFIGURAÇÕES DO DESENVOLVEDOR
@@ -45,20 +46,19 @@ export default async function Footer() {
 
           <div className="flex flex-col items-start">
 
-            <a
-              href="#inicio"
-              className="flex flex-col"
-            >
-
-              <span className="font-[family-name:var(--font-playfair)] text-3xl font-bold tracking-[0.15em] text-[var(--gold)]">
-                PROSPERA
-              </span>
-
-              <span className="mt-1 text-xs text-gray-300">
-                {empresa.subtitulo}
-              </span>
-
-            </a>
+          <a
+            href="#inicio"
+            className="inline-block transition-opacity duration-300 hover:opacity-80"
+          >
+            <Image
+              src="/marca/logo-horizontal.png"
+              alt={empresa.nome}
+              width={1200}
+              height={293}
+              sizes="(max-width: 640px) 200px, 240px"
+              className="h-auto w-[200px] sm:w-[240px]"
+            />
+          </a>
 
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-gray-400">
               {empresa.descricao}

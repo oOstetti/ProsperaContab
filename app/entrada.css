@@ -1,0 +1,53 @@
+/* Uma única duração controla a abertura e o início do gráfico. */
+:root {
+  --tempo-entrada: 1.6s;
+}
+
+.prospera-entrada {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: rgb(11 17 36 / 90%);
+  animation: prospera-saida var(--tempo-entrada) ease-in-out forwards;
+}
+
+/* No navegador sem suporte ao desfoque, fica o azul mais opaco. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .prospera-entrada {
+    background: radial-gradient(ellipse at center, rgb(24 32 54 / 76%), rgb(11 17 36 / 85%));
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+}
+
+.prospera-entrada img {
+  width: min(58vw, 260px, 60svh);
+  height: auto;
+  animation: prospera-marca var(--tempo-entrada) ease-out forwards;
+}
+
+@keyframes prospera-marca {
+  0% { opacity: 0; transform: translateY(6px) scale(.96); }
+  28%, 58% { opacity: 1; transform: none; }
+  93%, 100% { opacity: 0; transform: translateY(-4px) scale(1.02); }
+}
+
+@keyframes prospera-saida {
+  0%, 58% { opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+/* Quem navega pelo teclado precisa enxergar o foco imediatamente. */
+body:focus-within .prospera-entrada {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --tempo-entrada: 0s; }
+  .prospera-entrada { display: none; animation: none; }
+}
+

@@ -10,7 +10,7 @@ export default function Hero() {
     >
       {/* Container principal */}
 
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-6 py-20 lg:grid-cols-2 lg:gap-6 lg:px-10 lg:py-28">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-6 px-6 py-12 sm:gap-8 sm:py-16 lg:grid-cols-2 lg:gap-6 lg:px-10 lg:py-28">
 
         {/* Conteúdo esquerdo */}
 
@@ -18,7 +18,7 @@ export default function Hero() {
 
           {/* Identificação da empresa */}
 
-          <div className="mb-8 flex items-center gap-4">
+          <div className="mb-6 flex items-center gap-4 sm:mb-8">
             <span className="h-px w-12 bg-[var(--gold)]" />
 
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--gold-dark)] sm:text-sm">
@@ -41,14 +41,14 @@ export default function Hero() {
 
           {/* Descrição */}
 
-          <p className="mt-8 max-w-lg text-base leading-relaxed text-[var(--muted)] sm:text-lg">
+          <p className="mt-6 max-w-lg sm:mt-8 text-base leading-relaxed text-[var(--muted)] sm:text-lg">
             Da abertura da empresa à gestão tributária,
             conte com orientação contábil em cada etapa.
           </p>
 
           {/* Botões de ação */}
 
-          <div className="mt-10 flex w-full flex-col gap-4 sm:flex-row">
+          <div className="mt-7 flex w-full flex-col gap-3 sm:mt-10 sm:flex-row sm:gap-4">
 
             {/* Botão principal */}
 
