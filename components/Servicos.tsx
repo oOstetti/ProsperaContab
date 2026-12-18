@@ -77,7 +77,7 @@ export default function Servicos() {
       id="servicos"
       className="bg-white py-20 lg:py-28"
     >
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-12 px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20 lg:px-10">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-8 px-6 lg:gap-20 min-h-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20 lg:px-10 ">
 
         {/* ====================================
             COLUNA ESQUERDA
@@ -194,7 +194,7 @@ export default function Servicos() {
                     onClick={() => alternarServico(servico.id)}
                     aria-expanded={aberto}
                     aria-controls={`servico-${servico.id}`}
-                    className="group flex w-full cursor-pointer items-center gap-4 px-4 py-6 text-left sm:px-7 sm:py-7"
+                    className="group flex w-full cursor-pointer items-center gap-4 px-4 py-6 text-left sm:px-7 sm:py-7 active:bg-[var(--gold-light)]/15"
                   >
 
                     <Icone

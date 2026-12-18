@@ -60,6 +60,11 @@ function calcularAtraso(x: number) {
   return (x / larguraGrafico) * duracao;
 }
 
+// Soma a abertura ao instante de cada evento, sem alterar a velocidade da curva.
+function comEntrada(segundos = 0) {
+  return `calc(var(--tempo-entrada, 0s) + ${segundos}s)`;
+}
+
 export default function Grafico() {
   const [pontoAtivo, setPontoAtivo] = useState<number | null>(
     null
@@ -147,6 +152,7 @@ export default function Grafico() {
                 height="380"
                 className="grafico-revelar"
                 style={{
+                  animationDelay: comEntrada(),
                   animationDuration: `${duracao}s`,
                 }}
               />
@@ -183,7 +189,7 @@ export default function Grafico() {
             fill="url(#brilho-dourado)"
             className="grafico-brilho"
             style={{
-              animationDelay: `${duracao}s`,
+              animationDelay: comEntrada(duracao),
             }}
           />
 
@@ -200,7 +206,7 @@ export default function Grafico() {
               strokeWidth="2"
               className="grafico-ponto"
               style={{
-                animationDelay: `${calcularAtraso(ponto.x)}s`,
+                animationDelay: comEntrada(calcularAtraso(ponto.x)),
               }}
             />
           ))}
@@ -224,7 +230,7 @@ export default function Grafico() {
               style={{
                 left: `${(ponto.x / 660) * 100}%`,
                 top: `${((ponto.y + 40) / 420) * 100}%`,
-                animationDelay: `${atraso}s`,
+                animationDelay: comEntrada(atraso),
               }}
               onMouseEnter={() => {
                 if (window.matchMedia("(hover: hover)").matches) {
@@ -251,7 +257,7 @@ export default function Grafico() {
                     : "font-semibold text-[var(--primary)]"
                 }`}
                 style={{
-                  animationDelay: `${atraso}s`,
+                  animationDelay: comEntrada(atraso),
                 }}
               >
                 {ponto.titulo}
@@ -312,7 +318,7 @@ export default function Grafico() {
                     : "grafico-mobile-final"
                 }`}
                 style={{
-                  animationDelay: `${atraso}s`,
+                  animationDelay: comEntrada(atraso),
                   animationDuration: proximo
                     ? `${calcularAtraso(proximo.x) - atraso}s`
                     : "0.5s",

@@ -30,17 +30,41 @@ export default function Contato() {
   /* Formatação do telefone */
 
   function formatarTelefone(valor: string) {
-    const numeros = valor.replace(/\D/g, "").slice(0, 11);
+
+    /* Remove caracteres que não são números */
+
+    let numeros = valor.replace(/\D/g, "");
+
+    /* Remove o código do Brasil de números completos */
+
+    if (
+      numeros.startsWith("55") &&
+      (numeros.length === 12 || numeros.length === 13)
+    ) {
+      numeros = numeros.slice(2);
+    }
+
+    /* Limita ao tamanho de um telefone nacional */
+
+    numeros = numeros.slice(0, 11);
+
+    /* Campo vazio */
 
     if (numeros.length === 0) return "";
+
+    /* DDD */
 
     if (numeros.length <= 2) {
       return `(${numeros}`;
     }
 
+    /* Primeiros dígitos */
+
     if (numeros.length <= 6) {
       return `(${numeros.slice(0, 2)}) ${numeros.slice(2)}`;
     }
+
+    /* Diferencia telefone fixo e celular */
 
     const divisao = numeros.length === 11 ? 7 : 6;
 
@@ -124,10 +148,10 @@ export default function Contato() {
   return (
     <section
       id="contato"
-      className="bg-[var(--secondary)] py-24 lg:py-32"
+      className="bg-[var(--secondary)] py-16 sm:py-24 lg:py-32"
     >
 
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-16 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 lg:px-10">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 sm:gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 lg:px-10">
 
         {/* ====================================
             COLUNA ESQUERDA
@@ -293,7 +317,7 @@ export default function Contato() {
 
         <form
           onSubmit={enviarMensagem}
-          className="flex min-w-0 flex-col justify-center gap-8 lg:border-l lg:border-[#E5D9B9] lg:pl-16"
+          className="flex min-w-0 flex-col justify-center gap-6 sm:gap-8 lg:border-l lg:border-[#E5D9B9] lg:pl-16"
         >
 
           {/* Nome */}
@@ -320,7 +344,7 @@ export default function Contato() {
 
           {/* Telefone e e-mail */}
 
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
 
             <div className="flex min-w-0 flex-col gap-2">
 
@@ -351,6 +375,10 @@ export default function Contato() {
 
               <label htmlFor="email" className="contato-label">
                 E-mail
+
+                <span className="ml-1 text-xs font-normal text-[var(--muted)]">
+                  (opcional)
+                </span>
               </label>
 
               <input
