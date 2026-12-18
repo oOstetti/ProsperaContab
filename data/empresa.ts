@@ -2,14 +2,17 @@
    INFORMAÇÕES DA EMPRESA
 ========================================== */
 
+// O número nacional é a única fonte para exibição e links.
+const telefone = "(44) 99137-4760";
+
 export const empresa = {
   nome: "Prospera Contabilidade",
 
   subtitulo: "Consultoria e Assessoria Contábil",
 
-  telefone: "(44) 99137-4760",
+  telefone,
 
-  whatsapp: "5544991374760",
+  whatsapp: `55${telefone.replace(/\D/g, "")}`,
 
   email: "contato@prosperacontabil.com.br",
 
@@ -41,3 +44,9 @@ export const navegacao = [
     href: "#contato",
   },
 ] as const;
+
+// Recebe texto simples. A codificação da URL acontece somente aqui.
+export function criarLinkWhatsApp(mensagem = "") {
+  const base = `https://wa.me/${empresa.whatsapp}`;
+  return mensagem ? `${base}?text=${encodeURIComponent(mensagem)}` : base;
+}

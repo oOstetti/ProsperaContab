@@ -13,15 +13,9 @@ import {
 
 import { servicos } from "../data/servicos";
 
-/* ==========================================
-   CONFIGURAÇÕES
-========================================== */
+import { criarLinkWhatsApp, empresa } from "../data/empresa";
 
-const whatsapp = "5544991374760";
-
-const telefoneExibicao = "(44) 99137-4760";
-
-const email = "contato@prosperacontabil.com.br";
+const { telefone: telefoneExibicao, email, atendimento } = empresa;
 
 /* ==========================================
    COMPONENTE PRINCIPAL
@@ -120,10 +114,8 @@ export default function Contato() {
       mensagem,
     ].join("\n");
 
-    const mensagemFormatada = encodeURIComponent(texto);
-
     window.open(
-      `https://wa.me/${whatsapp}?text=${mensagemFormatada}`,
+      criarLinkWhatsApp(texto),
       "_blank",
       "noopener,noreferrer"
     );
@@ -200,7 +192,7 @@ export default function Contato() {
                 </p>
 
                 <a
-                  href={`https://wa.me/${whatsapp}`}
+                  href={criarLinkWhatsApp()}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-1 block font-semibold text-[var(--primary-dark)] transition-colors hover:text-[var(--gold-dark)]"
@@ -284,7 +276,7 @@ export default function Contato() {
                 </p>
 
                 <p className="mt-1 text-sm font-semibold text-[var(--primary-dark)] sm:text-base">
-                  Segunda a sexta, em horário comercial.
+                  {atendimento}
                 </p>
 
               </div>

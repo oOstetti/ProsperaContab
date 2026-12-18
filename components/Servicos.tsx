@@ -4,13 +4,12 @@ import { useState } from "react";
 import { Plus, ArrowUpRight } from "lucide-react";
 
 import { servicos, type Servico } from "../data/servicos";
+import { criarLinkWhatsApp } from "../data/empresa";
 import Ilustracao from "./Ilustracao";
 
 /* ==========================================
    CONFIGURAÇÕES
 ========================================== */
-
-const whatsapp = "5544991374760";
 
 const categorias = [
   {
@@ -173,7 +172,7 @@ export default function Servicos() {
 
             const aberto = servicoAberto === servico.id;
 
-            const mensagem = encodeURIComponent(
+            const linkWhatsApp = criarLinkWhatsApp(
               `Olá! Gostaria de saber mais sobre o serviço de ${servico.titulo}.`
             );
 
@@ -243,7 +242,7 @@ export default function Servicos() {
                       {/* WhatsApp */}
 
                       <a
-                        href={`https://wa.me/${whatsapp}?text=${mensagem}`}
+                        href={linkWhatsApp}
                         target="_blank"
                         rel="noopener noreferrer"
                         tabIndex={aberto ? 0 : -1}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Manrope } from "next/font/google";
+import { empresa } from "../data/empresa";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -15,7 +16,7 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Prospera Contabilidade",
+  title: empresa.nome,
   description:
     "Consultoria e assessoria contábil para empresas e pessoas físicas.",
 };

@@ -15,8 +15,9 @@ export default function Home() {
         <Servicos />
         <Sobre />
         <Contato />
-        <Footer />
       </main>
+
+      <Footer />
     </>
   );
 }

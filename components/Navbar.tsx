@@ -3,14 +3,9 @@
 import { useState } from "react";
 import { Menu, X, MessageCircle } from "lucide-react";
 
-const links = [
-  { nome: "Início", href: "#inicio" },
-  { nome: "Nossos Serviços", href: "#servicos" },
-  { nome: "Sobre nós", href: "#sobre" },
-  { nome: "Contato", href: "#contato" },
-];
+import { criarLinkWhatsApp, empresa, navegacao } from "../data/empresa";
 
-const whatsapp = "https://wa.me/5544991374760";
+const whatsapp = criarLinkWhatsApp();
 
 export default function Navbar() {
   const [menuAberto, setMenuAberto] = useState(false);
@@ -35,14 +30,14 @@ export default function Navbar() {
           </span>
 
           <span className="text-xs text-gray-300">
-            Consultoria e Assessoria Contábil
+            {empresa.subtitulo}
           </span>
         </a>
 
         {/* Menu Desktop */}
 
         <ul className="hidden items-center gap-8 lg:flex">
-          {links.map((link) => (
+          {navegacao.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
@@ -91,7 +86,7 @@ export default function Navbar() {
         }`}
       >
         <ul className="flex flex-col gap-5">
-          {links.map((link) => (
+          {navegacao.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
