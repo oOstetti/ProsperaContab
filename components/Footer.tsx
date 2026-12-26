@@ -23,8 +23,6 @@ const desenvolvedor = {
 ========================================== */
 
 export default async function Footer() {
-  "use cache";
-
   const anoAtual = new Date().getFullYear();
 
   return (
